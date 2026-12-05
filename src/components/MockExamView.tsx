@@ -3,15 +3,13 @@ import {
   CheckCircle2,
   Clock,
   Eye,
-  MapPin,
   Pause,
   Play,
   RotateCcw
 } from 'lucide-react';
 import { MOCK_EXAM_2027, MockObjectiveSubQ, MockSubjectiveQuestion } from '../data/mockExam2027';
-import { LITERARY_MAP_PINS } from '../data/literaryAtlas';
 
-type SectionView = 'all' | 'A' | 'B' | 'C' | 'map';
+type SectionView = 'all' | 'A' | 'B' | 'C';
 
 function countWords(text: string): number {
   const trimmed = text.trim();
@@ -32,11 +30,6 @@ export default function MockExamView() {
   const [selectedQ10Opt, setSelectedQ10Opt] = useState<'q10-a' | 'q10-b'>('q10-a');
   const [selectedQ11Opt, setSelectedQ11Opt] = useState<'q11-a' | 'q11-b'>('q11-a');
   const [examSubmitted, setExamSubmitted] = useState(false);
-
-  // Map-Based Drill inside Mock
-  const [selectedMapPinId, setSelectedMapPinId] = useState(LITERARY_MAP_PINS[1].id);
-  const activeMapPin =
-    LITERARY_MAP_PINS.find((p) => p.id === selectedMapPinId) ?? LITERARY_MAP_PINS[0];
 
   useEffect(() => {
     if (!timerRunning) return;
@@ -248,7 +241,7 @@ export default function MockExamView() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
             <p className="text-xs font-medium text-stone-500 dark:text-slate-400">
-              Official Pattern · Sections A (20M) + B (20M) + C (40M) · Includes 2M, 3M, 5M, 6M &amp; Map-Based Literature
+              Official Pattern · Sections A (20M) + B (20M) + C (40M) · Includes 2M, 3M, 5M &amp; 6M Questions
             </p>
             <h1 className="text-2xl sm:text-3xl font-bold font-editorial text-stone-950 dark:text-amber-50">
               {MOCK_EXAM_2027.title}
@@ -291,8 +284,7 @@ export default function MockExamView() {
                 { id: 'all', label: 'Full 80M Paper' },
                 { id: 'A', label: 'Sec A · Reading (20M)' },
                 { id: 'B', label: 'Sec B · Writing & Grammar (20M)' },
-                { id: 'C', label: 'Sec C · Literature (40M)' },
-                { id: 'map', label: 'Map-Based Drill (2M/3M/5M)' }
+                { id: 'C', label: 'Sec C · Literature (40M)' }
               ] as const
             ).map((tab) => (
               <button
@@ -581,11 +573,11 @@ export default function MockExamView() {
 
           <hr className="border-stone-200 dark:border-slate-800" />
 
-          {/* Q5 Analytical Paragraph (5 Marks — includes Map-Based Analytical Paragraph!) */}
+          {/* Q5 Analytical Paragraph (5 Marks) */}
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="text-lg font-semibold font-editorial text-stone-900 dark:text-amber-100">
-                Q5. Analytical Paragraph (Map / Chart Based) — Attempt ANY 1 of 2 (5 Marks)
+                Q5. Analytical Paragraph (Cue / Chart Based) — Attempt ANY 1 of 2 (5 Marks)
               </h3>
               <div className="flex items-center gap-1 p-1 rounded-lg bg-stone-100 dark:bg-slate-900 border border-stone-200 dark:border-slate-800">
                 {MOCK_EXAM_2027.sectionB.writingAnalyticalChoices.map((ch) => (
@@ -779,85 +771,6 @@ export default function MockExamView() {
             {MOCK_EXAM_2027.sectionC.q11FootprintsLong
               .filter((c) => c.id === selectedQ11Opt)
               .map(renderSubjectiveBlock)}
-          </div>
-        </section>
-      )}
-
-      {/* DEDICATED MAP-BASED LITERARY DRILL SECTION */}
-      {(sectionView === 'all' || sectionView === 'map') && (
-        <section className="rounded-2xl border border-stone-200/90 dark:border-slate-700/80 bg-white/94 dark:bg-[#0d1620]/90 backdrop-blur-md p-6 sm:p-8 shadow-sm space-y-5">
-          <div className="pb-4 border-b border-stone-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-bold font-editorial text-stone-950 dark:text-amber-50">
-                Map-Based Literature &amp; Setting Drill (2-Mark, 3-Mark &amp; 5-Mark)
-              </h2>
-              <p className="text-xs text-stone-500 dark:text-slate-400 mt-1">
-                Practice pinpointing prescribed NCERT settings across India &amp; the World and writing analytical answers tied to geography.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {LITERARY_MAP_PINS.map((pin) => (
-              <button
-                key={pin.id}
-                type="button"
-                onClick={() => setSelectedMapPinId(pin.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
-                  pin.id === activeMapPin.id
-                    ? 'bg-teal-800 text-white border-teal-800 dark:bg-emerald-500 dark:text-slate-950 dark:border-emerald-500'
-                    : 'border-stone-200 dark:border-slate-700 bg-stone-50 dark:bg-slate-900 text-stone-700 dark:text-slate-300'
-                }`}
-              >
-                <MapPin className="w-3.5 h-3.5" />
-                {pin.placeName.split(' (')[0]}
-              </button>
-            ))}
-          </div>
-
-          <div className="rounded-xl border border-stone-200 dark:border-slate-800 bg-stone-50/80 dark:bg-slate-900/65 p-5 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-semibold text-teal-800 dark:text-emerald-300">
-                {activeMapPin.region} Map · {activeMapPin.book} · {activeMapPin.chapterTitle}
-              </span>
-              <span className="font-mono-tabular font-semibold text-amber-800 dark:text-amber-300">
-                2 Marks Practice
-              </span>
-            </div>
-            <p className="text-sm font-medium text-stone-900 dark:text-slate-100">
-              {activeMapPin.boardQuestion2M}
-            </p>
-            <textarea
-              rows={3}
-              value={writtenAnswers[`map-${activeMapPin.id}`] ?? ''}
-              onChange={(e) =>
-                setWrittenAnswers((prev) => ({
-                  ...prev,
-                  [`map-${activeMapPin.id}`]: e.target.value
-                }))
-              }
-              placeholder="Write your 2-mark map-based literary answer..."
-              className="w-full rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-sm text-stone-900 dark:text-slate-100"
-            />
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-mono-tabular text-stone-500 dark:text-slate-400">
-                Words: {countWords(writtenAnswers[`map-${activeMapPin.id}`] ?? '')}
-              </span>
-              <button
-                type="button"
-                onClick={() => toggleRubric(`map-${activeMapPin.id}`)}
-                className="font-semibold text-teal-800 dark:text-emerald-300 hover:underline cursor-pointer"
-              >
-                {revealedRubrics[`map-${activeMapPin.id}`] || examSubmitted
-                  ? 'Hide Answer Key'
-                  : 'Verify 2-Mark Answer'}
-              </button>
-            </div>
-            {(revealedRubrics[`map-${activeMapPin.id}`] || examSubmitted) && (
-              <p className="pt-2 border-t border-stone-200 dark:border-slate-800 text-sm text-stone-700 dark:text-slate-300">
-                {activeMapPin.boardAnswer2M}
-              </p>
-            )}
           </div>
         </section>
       )}

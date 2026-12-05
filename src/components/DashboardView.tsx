@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, CheckCircle2, FileText, Headphones, MapPin } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, Clock, FileText, Headphones } from 'lucide-react';
 import { ALL_CHAPTERS } from '../data/chaptersIndex';
 import { ChapterNote } from '../types/english';
 import { AppTab } from './Header';
@@ -91,7 +91,7 @@ export default function DashboardView({
                 Class 10 English Board Mastery System
               </h1>
               <p className="text-sm sm:text-base leading-relaxed text-stone-600 dark:text-slate-300 max-w-xl">
-                Printable one-page master notes across all 28 NCERT texts, synchronized audio narration with ambient study soundscapes, 10-year board papers including 2026, literary map mastery, and an official 80-mark 2027 mock studio.
+                Printable one-page master notes across all 28 NCERT texts, synchronized audio narration with ambient study soundscapes, 10-year board papers including 2026, and an official 80-mark 2027 mock studio.
               </p>
             </div>
 
@@ -224,12 +224,12 @@ export default function DashboardView({
               </button>
               <button
                 type="button"
-                onClick={() => onNavigateTab('atlas')}
+                onClick={() => onNavigateTab('mock')}
                 className="p-2.5 rounded-lg border border-stone-200 dark:border-slate-800 hover:bg-white dark:hover:bg-slate-800 transition-colors text-left cursor-pointer"
               >
-                <MapPin className="w-4 h-4 text-amber-700 dark:text-amber-300 mb-1" />
-                <div className="font-semibold text-stone-900 dark:text-slate-100">Map Mastery</div>
-                <div className="text-stone-500 dark:text-slate-400">11 Settings</div>
+                <Clock className="w-4 h-4 text-amber-700 dark:text-amber-300 mb-1" />
+                <div className="font-semibold text-stone-900 dark:text-slate-100">2027 Mock</div>
+                <div className="text-stone-500 dark:text-slate-400">80-Mark Paper</div>
               </button>
               <button
                 type="button"

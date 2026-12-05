@@ -59,16 +59,3 @@ export interface PyqQuestion {
   valuePoints: string[];
   modelAnswer: string;
 }
-
-export interface LiteraryMapPin {
-  id: string;
-  region: 'India' | 'World';
-  placeName: string;
-  chapterTitle: string;
-  book: string;
-  xPercent: number;
-  yPercent: number;
-  significance: string;
-  boardQuestion2M: string;
-  boardAnswer2M: string;
-}

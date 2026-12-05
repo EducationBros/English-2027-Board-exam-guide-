@@ -6,7 +6,6 @@ import DashboardView from './components/DashboardView';
 import MasterNotesView from './components/MasterNotesView';
 import PyqPredictionsView from './components/PyqPredictionsView';
 import MockExamView from './components/MockExamView';
-import LiteraryAtlasView from './components/LiteraryAtlasView';
 import GeminiChatbot from './components/GeminiChatbot';
 
 const LIGHT_WALLPAPER = '/src/assets/images/wallpaper_literary_light_1796486636376.jpg';
@@ -184,8 +183,6 @@ export default function App() {
         {activeTab === 'pyq' && <PyqPredictionsView />}
 
         {activeTab === 'mock' && <MockExamView />}
-
-        {activeTab === 'atlas' && <LiteraryAtlasView />}
       </main>
 
       {/* Quiet Editorial Footer */}

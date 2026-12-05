@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
-export type AppTab = 'dashboard' | 'notes' | 'pyq' | 'mock' | 'atlas';
+export type AppTab = 'dashboard' | 'notes' | 'pyq' | 'mock';
 
 interface HeaderProps {
   activeTab: AppTab;
@@ -12,8 +12,7 @@ const NAV_ITEMS: { id: AppTab; label: string }[] = [
   { id: 'dashboard', label: 'Dashboard' },
   { id: 'notes', label: 'Master Notes' },
   { id: 'pyq', label: 'PYQ & Trends' },
-  { id: 'mock', label: '2027 Mock' },
-  { id: 'atlas', label: 'Literary Atlas' }
+  { id: 'mock', label: '2027 Mock' }
 ];
 
 export default function Header({ activeTab, onSelectTab }: HeaderProps) {

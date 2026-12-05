@@ -28,7 +28,6 @@ export interface MockWritingPrompt {
   wordLimit: string;
   prompt: string;
   hasChartData?: boolean;
-  hasMapCue?: boolean;
   rubricPoints: string[];
   sampleAnswer: string;
 }
@@ -397,20 +396,19 @@ export const MOCK_EXAM_2027 = {
     writingAnalyticalChoices: [
       {
         id: 'q5-a',
-        choiceLabel: 'Option A · Map-Based Analytical Paragraph',
-        title: 'Literary Geography Map Comparison (Goa, Coorg & Upper Assam)',
+        choiceLabel: 'Option A · Regional Cues Analytical Paragraph',
+        title: 'Regional Geography Comparison (Goa, Coorg & Upper Assam)',
         marks: 5,
         wordLimit: '100–120 words',
-        hasMapCue: true,
         prompt:
-          'Study the NCERT Literary Map cues comparing three regions from *Glimpses of India*: Goa (West Coast Konkan belt · Portuguese baking & festive loaves), Coorg (Western Ghats Karnataka · 30% rainforest, coffee & River Kaveri), and Upper Assam (North-East Brahmaputra Valley · world’s largest tea concentration, May–July second-flush). Write an analytical paragraph (100–120 words) interpreting how India’s geography shapes distinct cultural livelihoods.',
+          'Study the NCERT travelogue cues comparing three regions from *Glimpses of India*: Goa (West Coast Konkan belt · Portuguese baking & festive loaves), Coorg (Western Ghats Karnataka · 30% rainforest, coffee & River Kaveri), and Upper Assam (North-East Brahmaputra Valley · world’s largest tea concentration, May–July second-flush). Write an analytical paragraph (100–120 words) interpreting how India’s geography shapes distinct cultural livelihoods.',
         rubricPoints: [
-          'Content (2M): Synthesizes all three mapped regions accurately with geographic & cultural evidence.',
+          'Content (2M): Synthesizes all three regions accurately with geographic & cultural evidence.',
           'Analysis (2M): Compares coastal maritime trade (Goa), misty hill biodiversity (Coorg), and river-valley plantation economy (Assam).',
           'Language & Word Limit (1M): Objective, analytical tone within 100–120 words.'
         ],
         sampleAnswer:
-          'The NCERT Literary Map across Goa, Coorg, and Upper Assam demonstrates how India’s diverse geography directly shapes distinct regional livelihoods and traditions. Along the western Konkan coast, Goa’s historic maritime trade preserved Portuguese baking culture, where village "paders" still sustain households with festive bread-bangles and bolinhas. Moving inland to Karnataka’s Western Ghats, Coorg’s high rainfall and 30% evergreen forest cover nourish coffee and spice estates alongside River Kaveri’s wildlife and proud Kodavu heritage. Meanwhile, in the humid Brahmaputra slopes of Upper Assam, endless rolling tea gardens drive a vast plantation economy peaking during the prized May–July second-flush. Together, coast, hills, and valley weave India’s vibrant cultural mosaic.'
+          'The regional profiles across Goa, Coorg, and Upper Assam in *Glimpses of India* demonstrate how India’s diverse geography directly shapes distinct livelihoods and traditions. Along the western Konkan coast, Goa’s historic maritime trade preserved Portuguese baking culture, where village "paders" still sustain households with festive bread-bangles and bolinhas. Moving inland to Karnataka’s Western Ghats, Coorg’s high rainfall and 30% evergreen forest cover nourish coffee and spice estates alongside River Kaveri’s wildlife and proud Kodavu heritage. Meanwhile, in the humid Brahmaputra slopes of Upper Assam, endless rolling tea gardens drive a vast plantation economy peaking during the prized May–July second-flush. Together, coast, hills, and valley weave India’s vibrant cultural mosaic.'
       },
       {
         id: 'q5-b',
@@ -600,8 +598,8 @@ export const MOCK_EXAM_2027 = {
         num: 'Q8.5',
         marks: 3,
         wordLimit: '40–50 words',
-        chapterRef: 'Literary Map & Setting · Glimpses of India',
-        prompt: 'Map-Linked Literature Question: How do Coorg’s geographical location and biodiversity make it distinct from Upper Assam’s tea country?',
+        chapterRef: 'Glimpses of India (Coorg & Tea from Assam)',
+        prompt: 'How do Coorg’s geographical location and biodiversity make it distinct from Upper Assam’s tea country?',
         rubricPoints: ['Coorg: Karnataka Western Ghats, 30% rainforest, coffee & River Kaveri', 'Assam: Brahmaputra valley slopes, vast tea gardens, May–July second-flush', 'Distinct regional heritage (Kodavu vs. estate culture)'],
         modelAnswer: 'Located in Karnataka’s Western Ghats between Mysore and Mangalore, Coorg blends 30% evergreen rainforests, coffee estates, and River Kaveri adventure with Kodavu martial heritage. By contrast, Upper Assam’s humid river-valley plains host uninterrupted tea plantations like Dhekiabari, peaking during the May–July second-flush.'
       }
