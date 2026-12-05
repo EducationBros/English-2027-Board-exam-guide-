@@ -1,0 +1,8 @@
+{
+  "name": "English Folio 184 — CBSE Class 10 Board Mastery",
+  "description": "Complete 2026–27 CBSE Class 10 English Language & Literature (Code 184) one-page master notes for all 28 NCERT texts, transcribed audio with ambient study soundscapes, 10-year board papers (2016–2026), predicted question bank, literary atlas, and 80-mark 2027 mock drill.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
