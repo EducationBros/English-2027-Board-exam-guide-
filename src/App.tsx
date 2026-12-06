@@ -4,6 +4,7 @@ import { ALL_CHAPTERS } from './data/chaptersIndex';
 import Header, { AppTab } from './components/Header';
 import DashboardView from './components/DashboardView';
 import MasterNotesView from './components/MasterNotesView';
+import GrammarMasterclassView from './components/GrammarMasterclassView';
 import PyqPredictionsView from './components/PyqPredictionsView';
 import MockExamView from './components/MockExamView';
 import GeminiChatbot from './components/GeminiChatbot';
@@ -179,6 +180,8 @@ export default function App() {
             onRecordQuizScore={handleRecordQuizScore}
           />
         )}
+
+        {activeTab === 'grammar' && <GrammarMasterclassView />}
 
         {activeTab === 'pyq' && <PyqPredictionsView />}
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
-export type AppTab = 'dashboard' | 'notes' | 'pyq' | 'mock';
+export type AppTab = 'dashboard' | 'notes' | 'grammar' | 'pyq' | 'mock';
 
 interface HeaderProps {
   activeTab: AppTab;
@@ -11,6 +11,7 @@ interface HeaderProps {
 const NAV_ITEMS: { id: AppTab; label: string }[] = [
   { id: 'dashboard', label: 'Dashboard' },
   { id: 'notes', label: 'Master Notes' },
+  { id: 'grammar', label: 'Grammar Master' },
   { id: 'pyq', label: 'PYQ & Trends' },
   { id: 'mock', label: '2027 Mock' }
 ];

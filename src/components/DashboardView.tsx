@@ -108,6 +108,13 @@ export default function DashboardView({
                 </button>
                 <button
                   type="button"
+                  onClick={() => onNavigateTab('grammar')}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium border border-teal-700/60 dark:border-emerald-500/60 bg-teal-50 dark:bg-emerald-950/40 text-teal-900 dark:text-emerald-300 hover:bg-teal-100 dark:hover:bg-emerald-900/50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Grammar Master (250+ Qs)
+                </button>
+                <button
+                  type="button"
                   onClick={() => onNavigateTab('pyq')}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium border border-stone-300 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 text-stone-800 dark:text-slate-100 hover:bg-stone-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
